@@ -1,0 +1,144 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Intro Screen -->
+    <div id="introScreen" class="screen active">
+        <div class="intro-content">
+            <div class="logo-container">
+                <h1 class="intro-title">Who Knows me?</h1>
+                <div class="subtitle">Quiz Game</div>
+            </div>
+            <div class="intro-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <div class="intro-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Main Menu Screen -->
+    <div id="mainMenu" class="screen">
+        <div class="container">
+            <h1 class="main-title">🎮 Who Knows me?</h1>
+            <p class="tagline">How well do you know the show?</p>
+            
+            <div class="menu-options">
+                <div class="menu-card" onclick="selectGameMode('single')">
+                    <div class="card-icon">📱</div>
+                    <h2>One Device Mode</h2>
+                    <p>Play together on one screen</p>
+                    <button class="select-btn">Select</button>
+                </div>
+                
+                <div class="menu-card" onclick="selectGameMode('multi')">
+                    <div class="card-icon">🎮</div>
+                    <h2>Cross-Platform Mode</h2>
+                    <p>Use phones as controllers</p>
+                    <button class="select-btn">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player Setup Screen -->
+    <div id="playerSetup" class="screen">
+        <div class="container">
+            <h1 class="main-title">Add Players</h1>
+            <div class="game-mode-indicator" id="modeIndicator"></div>
+            
+            <div class="player-input-section">
+                <input type="text" id="playerNameInput" placeholder="Enter your name" maxlength="20">
+                <button onclick="addPlayer()" class="add-btn">Add Player</button>
+            </div>
+            
+            <div class="players-grid" id="playersGrid"></div>
+            
+            <div class="setup-actions">
+                <button onclick="backToMenu()" class="back-btn">Back</button>
+                <button onclick="startQuiz()" id="startQuizBtn" class="start-btn" disabled>Start Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="container">
+            <div class="game-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="game-info">
+                    <span class="question-counter">Question <span id="currentQ">1</span>/<span id="totalQ">10</span></span>
+                    <span class="round-indicator" id="roundIndicator"></span>
+                </div>
+            </div>
+            
+            <div class="current-player-banner" id="playerBanner">
+                <div class="player-avatar" id="playerAvatar"></div>
+                <div class="player-info">
+                    <div class="label">Now Playing</div>
+                    <div class="player-name" id="currentPlayerDisplay"></div>
+                </div>
+                <div class="player-score" id="currentPlayerScore">0 pts</div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-text" id="questionText"></div>
+            </div>
+            
+            <div class="answers-grid" id="answersGrid"></div>
+        </div>
+    </div>
+
+    <!-- Controller Screen (for mobile devices) -->
+    <div id="controllerScreen" class="screen">
+        <div class="controller-container">
+            <h1 class="controller-title">🎮 Controller</h1>
+            <div class="controller-player-name" id="controllerPlayerName">Waiting...</div>
+            <div class="controller-status" id="controllerStatus">Connecting...</div>
+            
+            <div class="controller-question" id="controllerQuestion"></div>
+            <div class="controller-answers" id="controllerAnswers"></div>
+            
+            <div class="waiting-message" id="waitingMessage">
+                <div class="pulse-icon">⏳</div>
+                <p>Waiting for your turn...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+        <div class="container">
+            <div class="results-header">
+                <div class="trophy-icon">🏆</div>
+                <h1 class="results-title">Final Results</h1>
+            </div>
+            
+            <div class="podium" id="podium"></div>
+            
+            <div class="all-scores" id="allScores"></div>
+            
+            <div class="results-actions">
+                <button onclick="resetGame()" class="play-again-btn">Play Again</button>
+                <button onclick="backToMenu()" class="menu-btn">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
